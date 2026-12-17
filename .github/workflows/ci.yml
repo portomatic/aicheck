@@ -4,14 +4,14 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: ["main", "macarm-base"]
 
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: t5aws-linux
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -26,7 +26,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macos-latest') && 't5aws-xcode27' || 't5aws-no-runner' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,7 +59,7 @@ jobs:
 
   test-deep:
     needs: lint
-    runs-on: ubuntu-latest
+    runs-on: t5aws-no-runner
     steps:
       - uses: actions/checkout@v4
         with:
