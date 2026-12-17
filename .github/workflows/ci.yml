@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch: {}
   push:
     branches: [main]
   pull_request:
@@ -11,7 +12,7 @@ env:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: "t5host-f0c8bdd23db92773f526-1"
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -26,7 +27,7 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['os'] == 'macos-latest') && 't5host-f0c8bdd23db92773f526-0' || 't5host-f0c8bdd23db92773f526-parked' }}"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,7 +60,7 @@ jobs:
 
   test-deep:
     needs: lint
-    runs-on: ubuntu-latest
+    runs-on: "t5host-f0c8bdd23db92773f526-parked"
     steps:
       - uses: actions/checkout@v4
         with:
